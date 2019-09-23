@@ -1016,13 +1016,13 @@ These are the valid case lists categories for `case_list_category: ` in the meta
 - `other`
 -->
 ## Timeline Data
-The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. In cBioPortal timeline data is represented as one or more tracks in the patient view. Each main track is based on an event type, such as "Specimen", "Imaging", "Lab_test", etc.
+The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. Each file is based on an event type, such as "Specimen", "Imaging", "Lab_test", etc. 
 
+<!--
 **Attention**: some clinical attributes affect the timeline visualization. Please check the [Clinical Data](#clinical-data) section for more information.  
 
 This type data is not yet being validated. It can, however, be uploaded.
 
-<!--
 #### Meta file
 Each event type requires its own meta file. A timeline meta file should contain the following fields:
 
@@ -1053,7 +1053,20 @@ And one optional columns with a special effect:
 1. **SPECIMEN_REFERENCE_NUMBER**: when this column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID (defined in the clinical data file), the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles. This only works for the first track and only if no STOP_DATE is set.
 -->
 ##### Event Types
-As previously mentioned, the EVENT_TYPE can be anything. However, several event types have columns with special effects. Furthermore, for some event types cBioPortal has column naming suggestions.
+As previously mentioned, the EVENT_TYPE can be anything. However, several event types have columns with special effects. Furthermore, for some event types cBioPortal has column naming suggestions. **A timeline file of type SPECIMEN is required.**
+
+_**EVENT_TYPE: SPECIMEN**_
+
+Required columns
+
+ * **SAMPLE_ID**: This corresponds to the SAMPLE_ID in other data files
+
+Suggested columns
+
+ * **SPECIMEN_SITE**: This is the site from where the specimen was collected.
+ * **SPECIMEN_TYPE**: This can either be tissue or blood.
+ * **SOURCE**: Where was the specimen collection done.
+ * Based on different cancer types you can add additional data here.
 
 _**EVENT_TYPE: TREATMENT**_
 
@@ -1094,19 +1107,10 @@ Suggested columns
  * **SOURCE**: Where the status was monitored.
  * Based on different cancer types you can add additional data here.
 
-_**EVENT_TYPE: SPECIMEN**_
-
-Suggested columns
-
- * **SPECIMEN_REFERENCE_NUMBER**: This corresponds to the SAMPLE_ID/OTHER_SAMPLE_ID
- * **SPECIMEN_SITE**: This is the site from where the specimen was collected.
- * **SPECIMEN_TYPE**: This can either be tissue or blood.
- * **SOURCE**: Where was the specimen collection done.
- * Based on different cancer types you can add additional data here.
-
+<!--
 Special: when the SPECIMEN_REFERENCE_NUMBER column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID (defined in the clinical data file), the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles. This only works for the first track and only if no STOP_DATE is set.
 
-<!--
+
 ##### Clinical Track Ordering
 Clinical tracks are ordered as follows (if available):
 
@@ -1125,7 +1129,7 @@ Clinical tracks are ordered as follows (if available):
 
 An example timeline file for SPECIMEN would be:
 ```
-PATIENT_ID<TAB>START_DATE<TAB>EVENT_TYPE<TAB>SPECIMEN_REFERENCE_NUMBER<TAB>SPECIMEN_SITE<TAB>SPECIMEN_TYPE<TAB>SOURCE<TAB>MyCustomColumn
+PATIENT_ID<TAB>START_DATE<TAB>EVENT_TYPE<TAB>SAMPLE_ID<TAB>SPECIMEN_SITE<TAB>SPECIMEN_TYPE<TAB>SOURCE<TAB>MyCustomColumn
 CACO2<TAB>0<TAB>SPECIMEN<TAB>CACO2_S1<TAB>liver<TAB>tissue<TAB>hospital<TAB>T1
 CACO2<TAB>100<TAB>SPECIMEN<TAB>CACO2_S2<TAB>lung<TAB>tissue<TAB>hospital<TAB>T2
 ...
