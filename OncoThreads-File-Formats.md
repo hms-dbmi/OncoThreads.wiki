@@ -10,7 +10,7 @@
 
 # Introduction
 
-This page describes the file formats that cancer study data should assume in order to be successfully loaded by OncoThreads.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format. The formats are based on the formats required by cBioPortal. Files created for cBioPortal can with few exceptions be loaded into OncoThreads. If you want to ensure full compatibility, please use the cBioPortal file format guide. 
+This page describes the file formats that cancer study data should assume in order to be successfully loaded by OncoThreads.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format. The formats are based on the formats required by cBioPortal. Files created for cBioPortal can with few exceptions be loaded into OncoThreads. If you want to ensure full compatibility, please use the [cBioPortal file format documentation](https://docs.cbioportal.org/5.1-data-loading/data-loading/file-formats). 
 
 Many different data types can be loaded into OncoThreads. The minimum requirement for visualization are a [Timeline Data](#timeline-data) file of type SPECIMEN  with a SAMPLE_ID column and one of either [Clinical Data](#clinical-data) or [Mutation Data](#mutation-data).
 
