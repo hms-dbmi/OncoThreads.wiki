@@ -268,7 +268,7 @@ An example MAF can be found in the cBioPortal test study [study_es_0](https://ra
 The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. Each file is based on an event type, such as "Specimen", "Imaging", "Lab_test", etc. 
 
 #### Data file
-Each event type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. There are three required columns:
+Each event type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. There are four required columns:
 
 1. **PATIENT_ID**: the patient ID from the dataset
 2. **START_DATE**: the start point of any event, calculated in **_days_* from the date of diagnosis (which will act as point zero on the timeline scale)
@@ -300,16 +300,12 @@ Suggested columns
  * **AGENT**: for medical therapies, the agent is defined with number of cycles if applicable and for radiation therapy, the agent is defined as standard dose given to the patient during the course.
  * Based on different cancer types you can add additional data here.
 
-Special: When using the AGENT and SUBTYPE columns, each agent and subtype will be split into its own track.
-
 _**EVENT_TYPE: LAB_TEST**_
 
 Suggested columns
  * **TEST**: type of test performed
  * **RESULT**: corresponding value of the test
  * Based on different cancer types you can add additional data here.
-
-Special: When using the TEST and RESULT columns, each test gets its own track and the dots are sized by the values of the RESULT if the TEST is PSA, ALK, TEST, HGB, PHOS or LDH. 
 
 _**EVENT_TYPE: IMAGING**_
 
@@ -319,8 +315,6 @@ Suggested columns
  * **RESULT**: Results of the diagnostic tests
  * **SOURCE**: Where was the Imaging done.
  * Based on different cancer types you can add additional data here.
-
-Special: all dots in the IMAGING track are squares.
 
 _**EVENT_TYPE: STATUS**_
 
@@ -339,7 +333,6 @@ CACO2<TAB>0<TAB>SPECIMEN<TAB>CACO2_S1<TAB>liver<TAB>tissue<TAB>hospital<TAB>T1
 CACO2<TAB>100<TAB>SPECIMEN<TAB>CACO2_S2<TAB>lung<TAB>tissue<TAB>hospital<TAB>T2
 ...
 ```
-Assuming the sample identifiers were also defined in the clinical file, this will lead to a timeline track with numbered specimen samples.
 
 An example timeline file for Lab_test would be:
 ```
@@ -348,7 +341,6 @@ CACO2<TAB>100<TAB>LAB_TEST<TAB>PSA<TAB>10
 CACO2<TAB>250<TAB>LAB_TEST<TAB>PSA<TAB>100
 ...
 ```
-This will lead to a timeline track for Lab_test with an additional subtrack specifically for PSA. PSA's events will be sized based on the result.
 
 ## Gene Panel Data
 Gene panel functionality can specify which genes are assayed on a panel and assign samples and genetic profiles (such as mutation data) to a panel.
@@ -361,9 +353,9 @@ To include gene panel data in your instance, the following data and/or configura
 #### Gene Panel File
 
 The gene panel file follows the format of a meta file with the following fields:
-1. **stable_id**: The name of the gene panel. This should be unique across all studies, as gene panels can be globally applied to any sample and any genetic profile.
+1. **stable_id**: The name of the gene panel.
 2. **description**: A description of the gene panel.
-3. **gene_list**: Tab separated genes, represented either by all gene symbols or all Entrez gene IDs.
+3. **gene_list**: Tab separated genes, represented by all gene symbols.
 
 An example gene panel file would be:
 ```
@@ -375,7 +367,6 @@ gene_list: ABL1    ACVR1   AKT1    AKT3 ...
 
 #### Columns and rows
 The gene panel matrix file contains a list of samples in the first column, and an additional column for each profile in the study using the stable_id as the column header. These stable_id's should match their respective data files, for example `mutations` for mutation data and `cna` for CNA data. Columns should be separated by tabs.
-<!-- Fusion events are saved in the mutation table in the cBioPortal database, so they should be included in the `mutations` column. As described above, genetic profiles other than mutation and fusion data profiles can use the `gene_panel:` meta property if all samples are profiled on the same gene panel. -->
 
 #### Values
 For each sample-profile combination, a gene panel should be specified. Please make sure this gene panel is imported before loading the study data. When the sample is not profiled on a gene panel, or if the sample is not profiled at all, use `NA` as value. If the sample is profiled for mutations, make sure it is also in the `_sequenced` case list. 
