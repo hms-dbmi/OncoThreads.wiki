@@ -101,6 +101,8 @@ The Clinical Data Dictionary from MSKCC is used to normalize clinical data, and 
 ##### Banned column names
 `MUTATION_COUNT` and `FRACTION_GENOME_ALTERED` are auto populated clinical attributes, and should therefore not be present in clinical data files.
 
+[Sample data to download](https://drive.google.com/open?id=1y5PxNDkI_WQptbRCVPgHkrBO8hS85090)
+
 ## Other Sample Data
 OncoThreads can load a number of other sample data files where genes are associated with values for each sample, such as copy number variation, expression or methylation.
 
