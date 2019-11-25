@@ -1,11 +1,13 @@
 * [Introduction](#introduction)
 * [Formats](#formats)
     * [Clinical Data](#clinical-data)
+    * [Example Dataset](#Example-Dataset)
     * [Other Sample Data](#other-sample-data)
     * [Mutation Data](#mutation-data)
     * [Timeline Data](#timeline-data)
     * [Gene Panel Data](#gene-panel-data)
     * [Loading Other Temporal Data](#loading-other-temporal-data)
+    
 
 
 # Introduction
@@ -101,7 +103,7 @@ The Clinical Data Dictionary from MSKCC is used to normalize clinical data, and 
 ##### Banned column names
 `MUTATION_COUNT` and `FRACTION_GENOME_ALTERED` are auto populated clinical attributes, and should therefore not be present in clinical data files.
 
-### Example Dataset
+## Example Dataset
 [Example dataset to download](https://drive.google.com/drive/folders/1Hb9Njjbp4GHk2e1xXIzV3bM6HUe-NNUr?usp=sharing)
 
 ## Other Sample Data
