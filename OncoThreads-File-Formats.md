@@ -104,7 +104,8 @@ The Clinical Data Dictionary from MSKCC is used to normalize clinical data, and 
 `MUTATION_COUNT` and `FRACTION_GENOME_ALTERED` are auto populated clinical attributes, and should therefore not be present in clinical data files.
 
 ## Example Dataset
-[Example dataset to download](https://github.com/hms-dbmi/OncoThreads/tree/master/data/lgg_ucsf_2014)
+[Example dataset 1](https://github.com/hms-dbmi/OncoThreads/tree/master/data/lgg_ucsf_2014)
+[Example dataset 2](https://github.com/hms-dbmi/OncoThreads/tree/master/data/demo_study)
 
 ## Other Sample Data
 OncoThreads can load a number of other sample data files where genes are associated with values for each sample, such as copy number variation, expression or methylation.
